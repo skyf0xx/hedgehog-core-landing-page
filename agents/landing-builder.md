@@ -437,7 +437,17 @@ here explicitly, not left for Stage 7 to guess at.
 **Out:** the built Astro page.
 
 - Replace the placeholder `src/pages/index.astro` with the real page,
-  assembled from `src/sections/` components in Stage 3's order.
+  assembled from `src/sections/` components in Stage 3's order. Carry
+  the placeholder's `<head>` over: the `favicon.svg`, `favicon.ico`,
+  and `apple-touch-icon.png` links, `og:*` and `twitter:*` tags, and
+  `<title>` and description set from the locked headline and copy.
+- Replace the placeholder share image: run `pnpm brand-assets --name
+  "<brand or product name>" --color "<accent token hex>" --background
+  "<contrast token hex>"`, with hex values taken from the Stage 2
+  `@theme` block. It rewrites `public/favicon.*`,
+  `public/apple-touch-icon.png`, and `public/og-image.png`
+  (1200x630). The `artifact` layer's verify fails while `og-image.png`
+  is still the placeholder.
 - Implement each section's Motion timeline per the pacing spec.
 - Wire Lenis once, globally, matching the specified scroll feel.
 - Implement the signature element exactly as specified in
@@ -465,7 +475,8 @@ here explicitly, not left for Stage 7 to guess at.
   library limitation), stop and flag it to the owning stage rather than
   substituting your own interpretation.
 
-**Verify:** `pnpm astro check`, `pnpm lint`, `pnpm build` all clean.
+**Verify:** `pnpm astro check`, `pnpm lint`, `pnpm build`, and `pnpm
+brand-assets --check` all clean.
 
 ## Commit structure
 
@@ -498,12 +509,14 @@ font installs, `hedgehog friction add`), not for committing.
 - **Stage 6** — traceability, default-cluster, swap test, BMAD-fidelity,
   Chanel cut, Fitts's Law, affordance, and gutter checks all ran
   against the current chain.
-- **Stage 7** — `astro check`, `lint`, `build` clean; every markdown
+- **Stage 7** — `astro check`, `lint`, `build`, `brand-assets --check` clean; head tags and brand assets in place; every markdown
   shape maps to its specified markup; nothing outside the token system
   or locked stack was introduced.
 
 ## Constraints
 
+- Comments follow the `code-comment-discipline` skill.
+- Code structure follows the `code-structure-discipline` skill.
 - Never introduce a choice that doesn't originate in an earlier stage's
   output or `.hedgehog/BMAD/`.
 - Never write copy the voice spec doesn't support — resolve at Stage 2,

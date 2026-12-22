@@ -161,31 +161,48 @@ EOF
 cat > src/pages/index.astro <<'EOF'
 ---
 import '../styles/global.css';
+const title = 'landing-page core';
+const description = 'A landing page built with Hedgehog.';
+const shareImage = new URL('/og-image.png', Astro.site ?? Astro.url);
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>landing-page core</title>
-	</head>
-	<body class="bg-paper text-ink font-body">
-		<!--
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={shareImage} />
+  </head>
+  <body class="bg-paper font-body text-ink">
+    <!--
 			landing-builder replaces this file at the Chain Method's build
 			phase. Until then this placeholder proves the Astro + Tailwind
 			pipeline (dev server, build, token layer) works end to end.
 		-->
-		<main class="flex min-h-screen items-center justify-center">
-			<h1 class="font-display text-2xl">landing-page core — ready to build</h1>
-		</main>
-	</body>
+    <main class="flex min-h-screen items-center justify-center">
+      <h1 class="font-display text-2xl">landing-page core — ready to build</h1>
+    </main>
+  </body>
 </html>
 EOF
 
 mkdir -p src/sections src/shapes src/assets
+mkdir -p tools
+cp "$REPO_ROOT/workspace/tools/brand-assets.mjs" tools/brand-assets.mjs
+pnpm add -D sharp
 touch src/sections/.gitkeep src/shapes/.gitkeep src/assets/.gitkeep
 
 # ── Step 7: package.json — name, scripts ──────────────────────────────────
@@ -199,6 +216,7 @@ pkg.packageManager = 'pnpm@10.12.1';
 pkg.scripts = {
   ...pkg.scripts,
   check: 'astro check',
+  'brand-assets': 'node tools/brand-assets.mjs',
   lint: 'eslint .',
   format: 'prettier --write .',
 };
@@ -208,6 +226,8 @@ fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
 npx prettier --write package.json
 
 # ── Verify ──────────────────────────────────────────────────────────────
+
+pnpm brand-assets
 
 pnpm check
 pnpm lint

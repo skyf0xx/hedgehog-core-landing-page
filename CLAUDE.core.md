@@ -74,7 +74,10 @@ icon source · **`@fontsource-variable/*`** (self-hosted variable
 typefaces, picked per brief at Stage 2 — never `system-ui`, never an
 external font request) · **`astro:assets`** (`<Image />`/`<Picture />`
 for every raster image — format conversion, `srcset`, and reserved
-space; a bare `<img>` is a defect) · **`ogl`** (lightweight WebGL) or a raw shader (a
+space; a bare `<img>` is a defect) · **`sharp`** via
+`tools/brand-assets.mjs` (favicon, apple-touch icon, and the 1200x630
+`og-image.png`; `pnpm brand-assets` writes them, `--check` fails while
+the share image is the placeholder) · **`ogl`** (lightweight WebGL) or a raw shader (a
 continuous background field spanning the full page height, so sections
 read as windows onto one surface) · **CSS `clip-path` irregular edges +
 `mix-blend-mode` overlap + negative-margin overlap** (section boundary

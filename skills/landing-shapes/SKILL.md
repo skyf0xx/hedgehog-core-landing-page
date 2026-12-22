@@ -5,42 +5,31 @@ description: Use whenever `landing-builder` names the signature element's geomet
 
 # Landing Shapes
 
-`landing-builder`'s systems stage decides *what* the signature element
-is and *why* — its source in the subject statement, persistence,
-continuity, scale range, literalness. This skill covers *how* to build
-it, and every other section shape or divider the build needs: the
-geometry personality, the technique library, and the one pinned SVG
-source. It never decides what a shape means or where it recurs — that
-traceability stays with the Chain Method stages and `landing-builder`'s
-own traceability self-check.
+`landing-builder`'s systems stage decides *what* the signature element is
+and *why*. This skill covers *how* to build it and every other section
+shape or divider: the geometry personality, the technique library, and the
+one pinned SVG source. Meaning and recurrence stay with the Chain Method
+stages and Stage 6's traceability self-check.
 
-## Hard rule: never hand-draw a shape — compute it or source it
+## Hard rule: compute a shape or source it
 
-Never type out an SVG `<path d="M...">` by imagination, and never guess
-`clip-path: polygon()` coordinates or `border-radius` blob percentages
-by eye. Both fail the same way: there's no way to tell what a shape
-looks like from raw numbers while writing them, so hand-typed geometry
-drifts into lumpy, asymmetric, or misaligned results.
+Hand-typed SVG `<path d="M...">`, guessed `clip-path: polygon()`
+coordinates, and eyeballed `border-radius` blob percentages come out lumpy,
+asymmetric, or misaligned, because raw numbers don't show what a shape looks
+like. Every shape comes from one of:
 
-Instead, every shape comes from one of:
+- **A formula**: a named, computable rule with named parameters (a seeded
+  function producing 4 `border-radius` percentages, a function generating N
+  `clip-path: polygon()` points, a sine or noise function driving a point
+  set assigned to `clip-path: path(...)` or drawn to `<canvas>`). This is
+  the only path for an irregular blob or facet shape. A GUI generator's
+  output doesn't count: the shape must be something code produces
+  unattended.
+- **A sourced Lucide icon** (see Icons). Importing a published icon is not
+  hand-authoring.
 
-- **A formula.** A named, computable rule — a seeded-random function
-  producing 4 `border-radius` percentages, a small function generating
-  N `clip-path: polygon()` points, a sine wave or noise function driving
-  a point set assigned to `clip-path: path(...)` or drawn to
-  `<canvas>` — with named parameters, never a manually plotted point
-  list. This is the only construction path for an irregular blob or
-  facet shape: compute the numbers, don't eyeball them, and don't rely
-  on a GUI generator's output either — this skill is followed by an
-  agent, not a person clicking a drag-point editor, so the shape must be
-  something code can produce unattended.
-- **A sourced Lucide icon** — see Icons, below. Importing a published
-  icon is not hand-authoring; the shape wasn't guessed.
-
-If a shape doesn't fit a formula or a sourced icon, that's a signal to
-simplify what the shape is, not a reason to fall back to freehand SVG,
-CSS, or a coordinate read off a live DOM measurement (see the note on
-measured coordinates below).
+A shape that fits neither is a signal to simplify it, not to fall back to
+freehand SVG, CSS, or coordinates read off the DOM.
 
 ## Step 0: Decide, don't default
 
@@ -56,10 +45,10 @@ through this quickly:
      contrast, or an organic page with one hard geometric anchor.
    - *Geometric-precise* — perfect circles/arcs and straight lines only,
      no irregular organic blobs — reads as engineered, not organic.
-   Let the target feeling (below) and the token system drive
-   this: futuristic, bold/confident, urgent targets often want angular
-   or geometric-precise over organic; cozy, nostalgic, playful targets
-   almost always want organic.
+   Let the target feeling (below) and the token system drive this:
+   futuristic, bold/confident, urgent targets often want angular or
+   geometric-precise; cozy, nostalgic, playful targets almost always want
+   organic.
 2. **Element family**, matched to the geometry personality:
    - *Organic* — vine/growth (blobs, tendrils, clusters) · terrain
      (ridgelines, dunes, strata) · fluid/tide (wave caps, droplets,
@@ -119,16 +108,10 @@ through this quickly:
    `ogl` (this core's WebGL library) if the field needs to span the full
    page as one continuous surface rather than redraw per section.
 
-**A note on measured DOM coordinates.** Don't build a shape (a
-connecting line, a thread between sections) by reading real element
-positions with `getBoundingClientRect()` or similar at render time. A
-measurement taken at one viewport size is wrong the moment the layout
-reflows — a resize, a font load, a content-length difference between
-builds — and this skill exists specifically to stop shapes from
-breaking across breakpoints. If two elements need to look connected,
-express that with relative/percentage-based CSS positioning within a
-shared container, or a formula that doesn't depend on a live
-measurement — not a one-time read of the DOM.
+**Measured DOM coordinates.** A shape built from `getBoundingClientRect()`
+or similar breaks when the layout reflows (a resize, a font load, a content
+change). Connect two elements with percentage-based CSS positioning in a
+shared container, or a formula that needs no live measurement.
 
 ## Angular techniques
 
@@ -173,11 +156,10 @@ import { Sparkles } from '@lucide/astro';
 <Sparkles size={24} color="var(--color-accent)" />
 ```
 
-Importing a Lucide icon is sourcing, not hand-authoring — its SVG
-wasn't guessed. Don't reach for a second icon library or a stock
-illustration set to fill a gap Lucide doesn't cover; a genuine gap is a
-signal to build the shape from a technique above instead, not to add a
-new dependency.
+A gap Lucide doesn't cover is built from a technique above, not filled by a
+second icon library, illustration set, or animation-file format (Rive,
+Lottie). `ogl` and CSS are this core's locked tools for shape construction;
+a felt need for another is a signal to simplify the shape.
 
 Photography (not vector, but worth noting alongside): Unsplash or Pexels
 for a photo-led build — outside this skill's shape/icon scope, but the
@@ -185,8 +167,8 @@ right tool when the build needs real images rather than illustration.
 
 ## Texture and interaction — reference, not required every build
 
-These are dials with no owner elsewhere in the Chain Method. Pick
-deliberately per build rather than defaulting to none:
+Dials with no owner elsewhere in the Chain Method; pick deliberately per
+build:
 
 - **Texture/grain** — none/flat · paper grain overlay · noise/dither ·
   halftone dots · fine grid lines · subtle drop-shadow/paper-stack
@@ -195,18 +177,15 @@ deliberately per build rather than defaulting to none:
   (pull toward cursor) · scroll-scrubbed canvas animation · hover-reveal
   content swap · marquee that speeds up on scroll velocity.
 
-Palette, typography, layout paradigm, and animation personality are
-the token system and the pacing spec — this skill doesn't restate or
-re-decide those; if a shape choice here seems to need a different color
-or pacing than the token system specifies, flag it back rather than
-inventing a value.
+Palette, typography, layout paradigm, and animation personality belong to
+the token system and pacing spec; a shape that seems to need a different
+color or pacing is flagged back.
 
 ## Style for a feeling — geometry parameters
 
-Once the strategy stage's adjectives have named a target feeling, pull
-the geometry-side parameters from this table rather than eyeballing
-them fresh. Color, saturation, and type weight stay owned by the token
-system — only the columns below have no existing Chain Method owner.
+Once Stage 1's adjectives name a target feeling, take the geometry-side
+parameters from this table. Color, saturation, and type weight stay with the
+token system.
 
 | Feeling | Geometry lean | Corner radius | Line/stroke weight | Grain |
 |---|---|---|---|---|
@@ -226,30 +205,12 @@ parameters rather than picking one wholesale.
 
 ## Quality checklist before presenting
 
-- No hand-authored SVG paths or freehand-guessed `clip-path`/
-  `border-radius` coordinates anywhere — every shape traces to a
-  formula or a sourced Lucide icon.
-- No shape depends on a live `getBoundingClientRect()` (or similar)
-  measurement — connections between elements are relative/percentage
-  CSS positioning or a formula, not a DOM read.
-- Responsive down to mobile — curves and blobs don't overflow or force
-  horizontal scroll at narrow widths (test full-bleed elements sized
-  wider than the viewport).
-- Section transitions read as one continuous, deliberate flow (curved
-  or angular, per the chosen geometry personality) — not isolated
-  decorations bolted onto flat rectangles.
-- `prefers-reduced-motion` respected on anything animated (blob
-  morphing, canvas fields, cursor-follow interactions).
-
-## Constraints
-
-- Construction technique only, per the opening section above — this
-  skill doesn't originate what the signature element is, why it recurs,
-  or where it appears.
-- Lucide is the only icon source, per Icons above — no second icon
-  library, illustration set, or animation-file format (Rive, Lottie) to
-  work around a gap.
-- Don't install a new geometry or animation library to cover something
-  this skill's techniques don't reach — `ogl` (canvas/WebGL) and CSS
-  are this core's locked tools for shape construction; a felt need for
-  another one is a signal to simplify the shape, not add a dependency.
+- Every shape traces to a formula or a sourced Lucide icon, and none reads
+  live DOM measurements.
+- Responsive down to mobile: curves and blobs don't overflow or force
+  horizontal scroll (test full-bleed elements sized wider than the
+  viewport).
+- Section transitions read as one continuous flow in the chosen geometry
+  personality, not decorations bolted onto flat rectangles.
+- `prefers-reduced-motion` is respected on anything animated (blob
+  morphing, canvas fields, cursor-follow).

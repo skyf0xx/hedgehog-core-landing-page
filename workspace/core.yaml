@@ -15,7 +15,8 @@
 #              (landing-copywriter Stage 4) and section copy with its
 #              AI-tell self-check (landing-copywriter Stage 5)
 #   artifact — Traceability self-check and build (landing-builder
-#              Stages 6-7)
+#              Stages 6-7); its verify also fails while public/og-image.png
+#              is still the bootstrap placeholder
 #
 # feeling, tokens, and sequence each write their own chain-record file
 # (same pattern "brief" already uses) as the artifact hedgehog verify
@@ -46,6 +47,6 @@ layers:
     commit: "feat(landing): sequence"
   - id: artifact
     depends_on: sequence
-    scope: ["src/**"]
-    verify: "pnpm build"
+    scope: ["src/**", "public/**"]
+    verify: "pnpm build && pnpm brand-assets --check"
     commit: "feat(landing): build"

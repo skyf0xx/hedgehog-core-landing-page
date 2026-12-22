@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+const title = 'landing-page core';
+const description = 'A landing page built with Hedgehog.';
+const shareImage = new URL('/og-image.png', Astro.site ?? Astro.url);
 ---
 
 <html lang="en">
@@ -7,9 +10,20 @@ import '../styles/global.css';
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>landing-page core</title>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={shareImage} />
   </head>
   <body class="bg-paper font-body text-ink">
     <!--

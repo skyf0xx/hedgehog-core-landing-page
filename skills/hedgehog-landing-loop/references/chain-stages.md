@@ -1,25 +1,15 @@
 # The Chain Method stages
 
-`hedgehog-landing-loop` is the operating loop for a bootstrapped
-`landing-page` project — the Chain Method: a pipeline where every visual
-choice traces back to a reason. No stage may introduce a choice that
-doesn't originate in an earlier stage's output.
+`landing-builder` runs Stages 1–3 and 6–7 and delegates Stages 4–5 to
+`landing-copywriter`. Every stage below runs in this order, in one
+continuous session across the two agents, and takes the prior stage's
+output as its only input. Stage 2's dial table and voice spec are the one
+parallel-input point; the rest is strictly sequential.
 
-`landing-builder` runs Stages 1–3 and 6–7, and delegates Stages 4–5 to
-`landing-copywriter` — every stage below runs in this exact order, in
-one continuous session across the two agents, from the confirmed
-subject statement through the built page. Every stage's input is the
-prior stage's output; no stage works from anything but what was actually
-produced before it. Two sub-steps inside Stage 2 (the dial table and the
-voice spec) are the only parallel-input point in the chain, both reading
-the same upstream artifact; everything else is strictly sequential.
-
-This table maps `landing-builder`'s stages against the compiled build
-graph's 5 layers (this core's `workspace/core.yaml`) — the coarser,
-one-task-per-commit view. The two views are intentionally not the same
-granularity: don't "fix" either one to match the other's — see
-`hedgehog-landing-loop/SKILL.md`'s "The Loop" for how the stages inside
-one compiled layer relate to that layer's single commit.
+This table maps the stages against the compiled graph's five layers
+(`workspace/core.yaml`), the coarser one-task-per-commit view. The two
+granularities differ on purpose; `hedgehog-landing-loop`'s "The Loop"
+relates the stages inside one layer to its single commit.
 
 | Stage | Runs | Produces | Compiled layer | Commit |
 |---|---|---|---|---|
@@ -31,43 +21,25 @@ one compiled layer relate to that layer's single commit.
 | 6 | Traceability, default-cluster, swap test, BMAD-fidelity, Chanel cut, Fitts's Law, affordance, gutter checks | Findings resolved against the chain, before building | `artifact` | bundled into `feat(landing): build` |
 | 7 | The Astro/Tailwind/Motion implementation | The built page | `artifact` | `feat(landing): build` |
 
-This strict, no-branching sequence is what `workspace/core.yaml` declares
-as `pattern: layered` — no module axis, one dependent per layer, each
-stage building only on what actually came before it.
+`workspace/core.yaml` declares `pattern: layered`: no module axis, one
+dependent per layer. It declares no `verify_radius` or `exclusive: true`
+(`hedgehog core show`), so `hedgehog-orchestrating`'s test-depth rule adds
+nothing here; every stage self-tests, and `artifact` is the integration
+point, the widest scope (`src/**`, `public/**`) whose verify (`pnpm build`)
+proves the whole page compiles. Its verify also runs `pnpm brand-assets
+--check`, which fails while the share image is the bootstrap placeholder.
 
-`hedgehog-orchestrating`'s `## Test-depth and review rule` reads
-cadence off `verify_radius`/`exclusive: true` — this core's chain
-declares neither (`hedgehog core show`): every stage above already runs
-its own self-test as a matter of course, and there is no module axis, so
-nothing ever builds concurrently for the radius/exclusivity distinction
-to protect against. The nearest thing this chain has to that rule's
-integration point is `artifact` — the widest scope (`src/**`, `public/**`)
-and the only layer whose verify (`pnpm build`) proves the whole page
-compiles, not just one stage's own output. Its verify also runs `pnpm
-brand-assets --check`, which fails while the share image is still the
-bootstrap placeholder.
-
-Stages 1 and 2 are each one continuous judgment call — subject into
-feeling into timing (Stage 1), then dial table into voice spec into
-token system into signature element (Stage 2) — not separable steps
-with different tool footprints, which is why each is one stage rather
-than several. `landing-builder` runs both directly. The headline is its
-own stage (4), one artifact, one review checkpoint, because it's the
-single highest-leverage line on the page — every section beneath it
-either delivers on its promise or doesn't, so it locks before any
-section copy is drafted. Copy (Stage 5) is drafted for the whole page in
-one pass, mapped onto Stage 3's locked section list, beats, and
-archetype roles, then read once against the AI-tell self-check before
-the user reviews and locks it — see `landing-copywriter`'s own file for
-the writing standard and self-test; both Stages 4 and 5 run inside
-`landing-copywriter`, not `landing-builder`, since they share a tool
-footprint (pure prose, no code) distinct from the rest of the chain.
+Stages 1 and 2 are each one continuous judgment call, so each is one
+stage. The headline is its own stage (4), one artifact and one checkpoint,
+because it is the page's highest-leverage line and locks before any
+section copy. Stage 5 drafts the whole page in one pass against Stage 3's
+list, beats, and roles. Stages 4 and 5 run inside `landing-copywriter`
+(pure prose, no code); see its file for the Writing standard and
+self-test.
 
 ## Core Reference Points
 
-The chain's judgment calls, across every stage, are grounded in these —
-not restated per-stage since they're shared foundation, not one stage's
-procedure:
+Shared foundation for the chain's judgment calls:
 
 - Donald Norman, *Emotional Design* — visceral / behavioral / reflective
   (Stage 1's emotional sort)

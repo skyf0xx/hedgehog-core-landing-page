@@ -13,49 +13,38 @@ the token system, written by `planner` and `landing-builder` and patched
 afterwards only through the Correction Protocol (`hedgehog-orchestrating`).
 <!-- hedgehog:bootstrap-only end -->
 
-The Chain Method decides *what* the signature element is and *why* it's
-there — sourced from the subject statement, audited for traceability.
-`landing-shapes` decides *how* to build it and every other section
-shape, divider, or icon — the concrete CSS/canvas techniques and the
-pinned icon source. Neither restates the other's decision.
+The Chain Method decides *what* the signature element is and *why*, sourced
+from the subject statement and audited for traceability. `landing-shapes`
+decides *how* to build it and every other shape, divider, or icon.
 
-### The skills — invoke these, don't improvise
+### The skills
 
-- **`hedgehog-landing-loop`** — the operating loop for this core, start
-  to finish: planning intake, the Chain Method's stage-by-stage build
-  through `landing-builder` and `landing-copywriter`, the Correction
-  Protocol, and the Polish Loop. Invoke it at the start of any build
-  session and for "what's next"; it owns which agent runs which stage
-  and in what order.
+- **`hedgehog-landing-loop`** — the operating loop for this core: planning
+  intake, the Chain Method's stage-by-stage build, the Correction Protocol,
+  and the Polish Loop. Invoke it at the start of any build session and for
+  "what's next"; it owns which agent runs which stage.
 <!-- hedgehog:bootstrap-only start -->
 - **`hedgehog-bootstrap-landing-page-core`** — run **once**, at project
   start, to land the pre-verified Astro + Tailwind workspace. Skip if
   the `feat(landing): workspace` commit already exists.
 <!-- hedgehog:bootstrap-only end -->
 - **`landing-shapes`** — the shape/divider/icon construction library:
-  geometry personality, curve and angular CSS/canvas techniques, and
-  Lucide as the pinned icon source. `landing-builder` points into it
-  when naming the signature element's family at its systems stage, and
-  invokes it for the concrete recipe at its sequencing and build stages.
-- **`landing-copy`** — the copywriting pipeline: a fact ledger pulled from
-  source material, a role-by-role drafting pass (problem, mechanism,
-  proof, objection, CTA), the Writing standard, and an AI-tell
-  self-check. `landing-copywriter` invokes it once for the headline (its
-  Stage 4) and once for the full page's section copy (Stage 5), mapped
-  onto the section list and archetype roles `landing-builder` assigned at
-  its sequencing stage.
-- **`conventional-commits`** — when a change spans several phases in one
-  working-tree pass and needs splitting back into per-phase commits
-  (mainly Correction Protocol cleanups).
+  geometry personality, curve and angular CSS/canvas techniques, Lucide as
+  the pinned icon source. `landing-builder` invokes it at its systems,
+  sequencing, and build stages.
+- **`landing-copy`** — the copywriting pipeline: fact ledger, role-by-role
+  drafting pass, Writing standard, and AI-tell self-check. `landing-copywriter`
+  invokes it for the headline (Stage 4) and the full page's section copy
+  (Stage 5).
+- **`conventional-commits`** — splits a multi-phase working-tree pass back
+  into per-phase commits (mainly Correction Protocol cleanups).
 
-### The agents — delegate the judgment calls
+### The agents
 
 `landing-builder` and `landing-copywriter` run the Chain Method's seven
-stages between them, and the Polish Loop (`landing-executor`,
-`landing-visual-reviewer`, `landing-ux-reviewer`) runs after the build
-lands. See `hedgehog-landing-loop` for exactly which agent owns which
-stage, the stage-to-compiled-layer mapping, and the Polish Loop's own
-sequencing — that skill is the source, not restated here.
+stages, and the Polish Loop (`landing-executor`, `landing-visual-reviewer`,
+`landing-ux-reviewer`) runs after the build lands. `hedgehog-landing-loop`
+owns which agent runs which stage and the stage-to-layer mapping.
 
 ## The constants (do not deviate)
 
@@ -86,22 +75,13 @@ new dependency) · **CSS `mask-image` + noise pattern** (texture/grain
 layer) · **React Three Fiber** (rare — only when the subject is
 genuinely spatial; default is to skip it).
 
-This core has no design-handoff tool. All visual decisions are derived
-directly through `landing-builder`'s token system (its systems stage)
-and the `landing-shapes` techniques — never imported from an external
-design file.
-
-Don't substitute libraries. If a package name changed upstream, verify
-against current docs before running — don't swap in a different one, and
-don't reach for a component library or a second icon set to fill a gap
-one of the above doesn't cover; that gap is a signal to go back to the
-Ingredient Vocabulary and derive the right choice, not to default to
-something off-the-shelf.
-
-The signature element and every other section shape is always
-constructed from a generator, a formula, a measurement, or a sourced
-Lucide icon — never hand-typed coordinates. See the `landing-shapes`
-skill for the technique.
+This core has no design-handoff tool: visual decisions come from
+`landing-builder`'s token system and the `landing-shapes` techniques. The
+stack is locked. A package name that changed upstream is verified against
+current docs, and a gap in the list (a component library, a second icon
+set) sends the build back to the Ingredient Vocabulary to derive the right
+choice. `landing-shapes` owns shape construction (a formula or a sourced
+Lucide icon, never hand-typed coordinates).
 
 ### Layout
 
@@ -125,5 +105,4 @@ src/
 ### Core rule
 
 **One page, one job.** The subject statement names it; every downstream
-choice traces back to that sentence or gets cut — the discipline
-`hedgehog-landing-loop`'s Rules section enforces stage by stage.
+choice traces back to that sentence or gets cut (`hedgehog-landing-loop`).

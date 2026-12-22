@@ -5,24 +5,16 @@ description: Use for every unit of work on the landing-page core, from planning 
 
 # Hedgehog Landing Loop
 
-The operating loop for a bootstrapped `landing-page` project: `hedgehog
-claim --owner <owner> --count <n>` emits the packet for one ready phase
-(this core's chain is linear, so `--count N` always returns 1), run it
-through its owning agent, `hedgehog verify` gates and commits it. The
-cycle itself, the Friction log, the Correction Protocol with its
-Post-build entry, and the Stop Condition are owned by
-`hedgehog-orchestrating`; this skill adds what is specific to this core.
-The build graph (`.hedgehog/hedgehog.db`) is the live list — query it via
-`hedgehog status`/`hedgehog ready`, never re-derive state from prose. The
-five compiled phases (`hedgehog core show` prints them) are the
-degenerate one-module case of the layer graph: one task per phase, each
-depending on the one before it.
+The operating loop for a bootstrapped `landing-page` project. The cycle,
+the Friction log, the Correction Protocol with its Post-build entry, and the
+Stop Condition belong to `hedgehog-orchestrating`; this skill adds what is
+specific to this core. The chain is linear, so `hedgehog claim --count N`
+always returns one packet. `hedgehog status` and `hedgehog ready` are the
+live state; `hedgehog core show` prints the five compiled phases.
 
-This is the **Chain Method**: a pipeline where every visual choice traces
-back to a reason. No stage may introduce a choice that doesn't originate
-in an earlier stage's output — that discipline is what this skill
-enforces mechanically, the same role Nx module boundaries play for
-`full-stack-app`.
+This is the **Chain Method**: every visual choice traces back to a reason,
+and no stage introduces a choice that doesn't originate in an earlier
+stage's output. Stage 6's traceability self-check is where that is checked.
 
 ## Planning intake (Phase 0, before any build phase)
 
@@ -34,148 +26,99 @@ shelf plus this core's own subject-statement mining into
 
 ## The Chain Method stages
 
-`landing-builder` runs Stages 1–3 and 6–7 directly, and delegates Stages
-4–5 (headline and section copy) to `landing-copywriter` — every stage
-runs in this exact order, in one continuous session across the two
-agents, from the confirmed subject statement through the built page.
-See [the Chain Method stages](references/chain-stages.md) for the full
-stage table (what each stage runs, produces, and which compiled layer
-and commit it bundles into) and the literary/design grounding each
-stage's judgment calls draw on.
+`landing-builder` runs Stages 1–3 and 6–7 directly and delegates Stages
+4–5 (headline and section copy) to `landing-copywriter`, in order and in
+one continuous session, from the confirmed subject statement through the
+built page. See [the Chain Method stages](references/chain-stages.md) for
+the stage table (what each runs, produces, and which compiled layer and
+commit it bundles into) and the grounding behind each judgment call.
 
 ## The Loop (every unit of work)
 
-1. **Run `hedgehog claim --owner <owner> --count <n>`.** `<owner>` is
-   this session (a stable id — session id or equivalent). It emits the
-   task packet for one ready compiled layer (STATUS/INTENT/RELEVANT
-   RULES/INHERITED DEBT/WHY NOW/BLOCKED DOWNSTREAM/ALLOWED
-   SCOPE/VERIFICATION) — trust it: `hedgehog claim`
-   never hands out a layer whose dependency isn't `complete`, so there's
-   no separate gate check to run by hand.
-   `hedgehog ready` previews the same decision without claiming anything.
+1. **Claim.** `hedgehog claim --owner <owner> --count <n>` emits the packet
+   for one ready compiled layer; `<owner>` is a stable session id. A layer
+   is never handed out while a dependency is incomplete (`src/db/next.mjs`,
+   `incompleteDependencies`).
 2. **Map the packet's layer to the stages it bundles**, per [the Chain
-   Method stages](references/chain-stages.md) table (`feeling` = Stage 1,
+   Method stages](references/chain-stages.md) (`feeling` = Stage 1,
    `tokens` = Stage 2, `sequence` = Stages 3–5, `artifact` = Stages 6–7),
-   and **delegate to `landing-builder`,
-   which runs every stage inside the claimed layer in one continuous
-   session**, passing the full chain so far (every upstream artifact, not
-   just the immediately prior one) — an agent that only sees its direct
-   input can't verify its own traceability back to the subject statement.
-   If a dispatch by name reports `landing-builder` or `landing-copywriter`
-   as not found — expected right after `init`/`update` installed it this
-   same session — see root CLAUDE.md's "Delegating on this host" note
-   rather than treating it as fatal.
-   For the `sequence` layer, `landing-builder` runs Stage 3 itself, then
-   hands off to `landing-copywriter` for Stages 4–5, passing it the same
-   full chain plus Stage 3's own output, and resumes only once
-   `landing-copywriter` reports the headline and the full set of section
-   copy locked — `landing-builder` still presents the whole layer's
-   artifact and runs its own self-test against `landing-copywriter`'s
-   output before the task is ready for `hedgehog verify`. Within a
-   bundled layer, its stages run in order and in one continuous pass:
-   Stage 4 locks the headline first, then Stage 5 drafts every section's
-   copy in one pass against Stage 3's locked section list and runs the
-   AI-tell self-check on the full draft before it's presented for lock,
-   all still inside the one `sequence` task.
+   and **delegate to `landing-builder`, which runs every stage inside the
+   claimed layer in one continuous session**, passing the full chain so
+   far: an agent that sees only its direct input can't verify traceability
+   back to the subject statement. A dispatch reporting `landing-builder` or
+   `landing-copywriter` as not found right after `init`/`update` is covered
+   by root CLAUDE.md's "Delegating on this host" note.
+   For the `sequence` layer, `landing-builder` runs Stage 3, hands off to
+   `landing-copywriter` for Stages 4–5 with the full chain plus Stage 3's
+   output, and resumes when the headline and every section's copy are
+   locked. It then presents the layer's artifact and self-tests against
+   `landing-copywriter`'s output before `hedgehog verify`. Stage 4 locks the
+   headline first; Stage 5 drafts every section in one pass against Stage
+   3's locked list and runs the AI-tell self-check before presenting.
 
    **Relaying a live user-confirmation checkpoint to a delegated
-   subagent.** Stage 1 carries a hard-stop checkpoint per Phase
-   Transition Checks below, and a delegated `landing-builder` subagent
-   instance has no channel for the user to address it directly. The
-   orchestrating session relays the confirmation instead, and the relay
-   is sufficient only if it quotes the user's actual words with its
-   provenance stated plainly (*"Relaying the user's own confirmation,
-   verbatim — user said: '\<exact words\>'"*) rather than asserting the
-   outcome ("the user approved"). This trusts the orchestrator's honesty
-   about provenance, the same trust the rest of this discipline already
-   places in it for relaying artifacts and task packets.
-3. `landing-builder` and `landing-copywriter` each **run their own
-   self-test** at every stage they own (see each agent's own file for
-   what each stage checks) before presenting its artifact — necessary,
-   not sufficient. This is a sanity check the owning agent does for
-   itself; neither moves the task and neither commits its own work,
-   whether run directly or delegated to a subagent instance. Committing
-   is the orchestrating session's act via `hedgehog verify`, regardless
-   of which agent or stage produced the artifact. The one exception is
-   `landing-executor`'s Polish Loop iteration commit: the Polish Loop has
-   no task for `hedgehog verify` to close, so the executor commits each
-   iteration itself (see Polish Loop below). `landing-builder` carries
-   `Bash` for dev/build/lint commands during Stage 7, and
-   `landing-copywriter` carries it only for reading/opening files.
-4. Once every stage inside the packet's layer has been presented and
-   locked by the user, **run `hedgehog verify <task-id> --owner
-   <owner>`.** It checks the touched files against the packet's ALLOWED
-   SCOPE, runs the layer's `VERIFICATION` command, and on a pass writes
-   the commit (the exact Conventional Commit message from [the Chain
-   Method stages](references/chain-stages.md) table) and unlocks the
-   next layer. On a scope violation or a failing
-   check, the task moves to `blocked` with a `blocked_reason` of
-   `scope_violation` or `verification_failed`, and nothing downstream
-   unlocks. Fix the work, then run `hedgehog retry <task-id>` to return
-   the task to `planned`, claim it again by task id, and verify again —
-   `hedgehog verify` only accepts a task you currently hold in
-   `building`, so a blocked task has to go back through `retry` and
-   `claim` first. Don't hand-commit around it. Stage 2 writes outside the
-   chain files and `src/styles/global.css` (the font install edits
-   `package.json` and `pnpm-lock.yaml`; the signature element lands in
-   `src/shapes/`), so the `tokens` layer's scope covers all of them.
-
-   A `blocked` task anywhere in the graph makes `hedgehog claim --count
-   <n>` refuse to hand out anything at all, with a non-zero exit naming
-   the blocked task(s). Fix and `retry` it before claiming more. A
-   **targeted** `hedgehog claim <task-id> --owner <owner>` is exempt —
-   that's how the just-retried task gets reclaimed above. A lease the
-   same `claim` call reaps for having just expired is exempt too: that
-   call still claims whatever else is ready, and the reaped task lands in
-   NEEDS ATTENTION for the next `claim` call to stop on.
+   subagent.** Stage 1 carries a hard-stop checkpoint (Phase Transition
+   Checks), and a delegated `landing-builder` has no channel to the user.
+   The orchestrating session relays the confirmation, and the relay counts
+   only if it quotes the user's actual words with provenance (*"Relaying
+   the user's own confirmation, verbatim — user said: '\<exact words\>'"*)
+   instead of asserting the outcome ("the user approved").
+3. `landing-builder` and `landing-copywriter` self-test at every stage they
+   own (see each agent's file) before presenting an artifact. Neither
+   commits: `hedgehog verify` does, whichever agent produced the artifact.
+   The one exception is `landing-executor`'s Polish Loop iteration commit,
+   since that loop has no task to close. `landing-builder` carries `Bash`
+   for dev/build/lint commands during Stage 7; `landing-copywriter` carries
+   it only for reading/opening files.
+4. Once every stage inside the layer is presented and user-locked, **run
+   `hedgehog verify <task-id> --owner <owner>`**; the commit message is in
+   [the Chain Method stages](references/chain-stages.md). Stage 2 writes
+   outside the chain files and `src/styles/global.css` (the font install
+   edits `package.json` and `pnpm-lock.yaml`; the signature element lands
+   in `src/shapes/`), so the `tokens` layer's scope covers all of them. The
+   blocked-task recovery and the claim refusal while any task is `blocked`
+   are `hedgehog-orchestrating`'s cycle (`src/db/claim.mjs`, stop-the-line;
+   `repro/claim-fanout-blocked-stop-the-line.mjs`).
 5. **Repeat** — `hedgehog claim --owner <owner> --count <n>` again for
    the following layer.
 
-Each `hedgehog verify` call commits exactly one compiled layer's
-artifact; a wrong stage is fixed forward later via the Correction
-Protocol.
-
 ## Friction log
 
-`hedgehog-orchestrating`'s `## Friction log` applies. On this core, the
-friction worth logging includes a stage's instructions unclear and the
-traceability self-check redlining the same underlying gap twice.
+On this core, friction worth logging includes a stage's instructions
+unclear and the traceability self-check redlining the same underlying gap
+twice.
 
 ## Correction Protocol
 
 `hedgehog-orchestrating`'s `## Correction Protocol` applies, triggered
-most often by Stage 6's traceability self-check surfacing something that
-doesn't trace back to the subject statement or matches a known
-AI-default cluster. Core-specific additions:
+most often by Stage 6 surfacing something that doesn't trace back to the
+subject statement or matches a known AI-default cluster. Core-specific
+additions:
 
 - **Chain files are patched in place.** `.hedgehog/chain/*.md` hold each
   stage's reasoning; the protocol's patch step edits the upstream
   stage's file, and the commit messages explain the change.
 - **Fast-forwarding ripples further.** A token system change (Stage 2)
-  ripples through the signature element (same stage), the sequence
-  (Stage 3), the headline (Stage 4, if the voice spec shifted, re-run by
-  `landing-copywriter`) and the locked section copy (Stage 5, re-drafted
-  by `landing-copywriter` for whichever sections the patch actually
-  touches, still passing through the AI-tell self-check before it counts
-  as locked again), and the build (Stage 7) — each its own small commit,
-  in order.
+  reaches the signature element, the sequence (Stage 3), the headline
+  (Stage 4, if the voice spec shifted) and the locked section copy (Stage
+  5, re-drafted only for the sections the patch touches and re-passed
+  through the AI-tell self-check), and the build (Stage 7), each its own
+  small commit, in order.
 - **Re-run Stage 6's traceability self-check against the patched chain
-  before resuming**, since traceability is what the whole chain rests on.
-- `landing-builder` re-runs the affected stage when the patch is to a
-  stage it owns directly (1, 2, 3, 6, 7); `landing-copywriter` re-runs
-  Stage 4 or re-drafts the affected Stage 5 sections.
+  before resuming.**
+- `landing-builder` re-runs the affected stage among 1, 2, 3, 6, 7;
+  `landing-copywriter` re-runs Stage 4 or re-drafts the affected Stage 5
+  sections.
 
 ### Post-build entry
 
 `hedgehog-orchestrating`'s `### Post-build entry` applies; the return
-target is `tweaker`. This core routes here for two reasons: something
-structural is wrong rather than small (the voice spec itself rather than
-one line of copy), or new scope is genuinely additive but has nowhere
-else to go — a new section under a brief that still holds, since this
-core has no module axis for `planner`'s Re-entry pass to add an intent
-to. In the additive case the protocol's "patch" step reads as "add".
-Stage 6's traceability self-check re-runs against the patched chain
-before handing back.
+target is `tweaker`. This core routes here when something structural is
+wrong (the voice spec itself rather than one line of copy), or when new
+scope is additive with nowhere else to go: a new section under a brief
+that still holds, since this core has no module axis for `planner`'s
+Re-entry pass. In the additive case "patch" reads as "add". Stage 6
+re-runs against the patched chain before handing back.
 
 ## Phase Transition Checks
 
@@ -183,52 +126,28 @@ Read [Phase Transition Checks](references/phase-transition-checks.md) when a lay
 
 ## Polish Loop
 
-Once the `artifact` task's `hedgehog verify` commits `feat(landing):
-build`, the compiled graph is done, but the orchestrating session runs one more uncompiled
-pass before offering the Stop Condition's handoff: a bounded loop
-(`landing-executor` plus `landing-visual-reviewer` and
-`landing-ux-reviewer`, up to 10 iterations) that polishes the rendered
-page for visual and interaction quality independent of the chain's own
-traceability concerns. This is not a compiled layer — no `hedgehog
-claim` packet, no `hedgehog verify` gate. See
-[the Polish Loop](references/polish-loop.md) for the full step sequence,
-the decision rule for exiting or iterating, and why it's separate from
-Stage 6. The iteration number is the count of `feat(landing): polish
-iteration <n>` commits (`git log --grep "polish iteration"`) made since
-the loop was last opened.
-
-At the 10-iteration cap with redlines still open, record each open
-redline with `hedgehog debt add LANDING-ARTIFACT "<redline>"`, then
-commit the records (`chore: build graph records`) so they survive
-`/clear`.
+Once `hedgehog verify` commits `feat(landing): build`, the compiled graph
+is done and the orchestrating session runs one more uncompiled pass before
+the Stop Condition's handoff: a bounded loop (`landing-executor` plus
+`landing-visual-reviewer` and `landing-ux-reviewer`, up to 10 iterations)
+that polishes the rendered page, independent of the chain's traceability.
+It has no `hedgehog claim` packet and no `hedgehog verify` gate. Read
+[the Polish Loop](references/polish-loop.md) for the step sequence, the
+exit rule, the iteration count, and what happens at the 10-iteration cap.
 
 ## Rules
 
-- **No stage introduces a choice that doesn't originate in an earlier
-  stage's output.** This is the chain's core discipline — enforced by
-  Stage 6's traceability self-check, not by tooling, so treat a Stage 6
-  finding with the same weight a failed typecheck gets elsewhere in
-  Hedgehog.
 - **Ingredients move in agreement.** Color, type, space, motion, copy
-  rhythm, and pacing are reconciled into one system at Stage 2 — a
-  mismatch (warm color, cold type) is a defect fixed there, not in a
-  later polish pass.
-- **Sequential except Stage 2's two parallel inputs.** The dial table
-  and the voice spec, inside Stage 2, read the same sorted-adjectives
-  input and can be produced together; every other stage waits on the one
-  before it. This is design, not a gap to close: the chain is a linear
-  sequence, so there is no scheduler fan-out to reason about here.
-- **A wrong stage gets fixed at its source** — the Correction Protocol,
-  not a downstream workaround (e.g. don't patch Stage 7's output to fix
-  a token that's wrong at Stage 2).
-- **The traceability self-check is real, and it blocks the build.**
-  Stage 6 can send the chain back to any earlier stage, naming which
-  check failed, before Stage 7 starts — a finding there stops the build
-  the same way a failed gate stops a commit elsewhere in Hedgehog. It's
-  `landing-builder` checking its own work at the same self-graded trust
-  level every self-test in this discipline carries, not a second agent's
-  veto — there is no separate agent positioned to check this chain from
-  outside it, and this core doesn't claim otherwise.
+  rhythm, and pacing are reconciled into one system at Stage 2; a mismatch
+  (warm color, cold type) is a defect fixed there, not in a polish pass.
+- **The chain is sequential** except Stage 2's dial table and voice spec,
+  which read the same sorted-adjectives input and can be produced together.
+- **A wrong stage is fixed at its source** (the Correction Protocol).
+- **Stage 6 blocks the build.** It can send the chain back to any earlier
+  stage, naming the failed check, and a finding stops Stage 7 the way a
+  failed gate stops a commit. It is `landing-builder` checking its own work
+  at the same self-graded trust as every self-test here; no other agent
+  checks this chain from outside it.
 
 ## Stop Condition
 

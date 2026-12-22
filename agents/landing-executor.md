@@ -97,6 +97,8 @@ outside the locked stack.
 
 ## Constraints
 
+- Comments follow the `code-comment-discipline` skill.
+- Code structure follows the `code-structure-discipline` skill.
 - Never edit `.hedgehog/chain/*.md` or any phase artifact — it's the
   historical record of the first draft's reasoning, not something a
   later polish pass rewrites to match. A redline that genuinely can't be

@@ -31,6 +31,11 @@ Everything under this package's `workspace/`, copied to the repo root:
 - `src/pages/index.astro` — a minimal placeholder page (proves the build
   pipeline works end to end), replaced by `landing-builder`'s own output
   at the build phase.
+- `public/` — `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, and
+  a 1200x630 `og-image.png`, neutral placeholders written by
+  `tools/brand-assets.mjs` (`pnpm brand-assets`); the placeholder page's
+  `<head>` links them and carries the `og:*` and `twitter:*` tags.
+  `landing-builder` regenerates them from the token system at Stage 7.
 - `src/styles/global.css` — the Tailwind v4 CSS-first import and the
   `@theme` token block: no component classes, no plugin beyond the base.
   Ships with placeholder tokens (a neutral starting palette, a system

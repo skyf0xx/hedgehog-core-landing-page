@@ -41,9 +41,11 @@ declares neither (`hedgehog core show`): every stage above already runs
 its own self-test as a matter of course, and there is no module axis, so
 nothing ever builds concurrently for the radius/exclusivity distinction
 to protect against. The nearest thing this chain has to that rule's
-integration point is `artifact` — the widest scope (`src/**`) and the
-only layer whose verify (`pnpm build`) proves the whole page compiles,
-not just one stage's own output.
+integration point is `artifact` — the widest scope (`src/**`, `public/**`)
+and the only layer whose verify (`pnpm build`) proves the whole page
+compiles, not just one stage's own output. Its verify also runs `pnpm
+brand-assets --check`, which fails while the share image is still the
+bootstrap placeholder.
 
 Stages 1 and 2 are each one continuous judgment call — subject into
 feeling into timing (Stage 1), then dial table into voice spec into

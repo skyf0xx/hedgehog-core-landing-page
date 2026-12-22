@@ -5,7 +5,7 @@ description: Writes landing page copy (headline, subhead, sections, CTAs) from s
 
 # Landing Copy
 
-Turns source material (a confirmed brief, README, repo docs, product notes, or past chat context) into landing page copy that reads like copy, not documentation. The core risk this skill guards against: defaulting to the source's own structure, section order, and phrasing because it's the path of least resistance. Every step below exists to break that reflex.
+Turns source material (a confirmed brief, README, repo docs, product notes, or past chat context) into landing page copy that reads like copy, not documentation. Every step below breaks the reflex of defaulting to the source's own structure, section order, and phrasing.
 
 Before starting, confirm the source: what to read (a brief, repo URL, README path, or pasted text), the target audience, and, where the calling context has one, the voice register to write in.
 
@@ -20,11 +20,11 @@ Pull raw facts from the source material into a flat **fact ledger**. Format matt
 - Proof points (real numbers, stars, downloads, named users — concrete only, never invent any)
 - Named features/commands worth surfacing
 
-Do not carry over the source's headers, section order, examples, or sentence-level phrasing past this point. If you catch yourself about to write a sentence that's a close paraphrase of a source line, stop and rewrite from the fact ledger instead.
+Carry over none of the source's headers, section order, examples, or sentence-level phrasing past this point; a close paraphrase of a source line is rewritten from the fact ledger.
 
 ## Step 2 — Run the copywriting pipeline
 
-Work through these roles in order. Each is a distinct pass, not a single blended draft — think of them as different people handing off a document.
+Work through these roles in order, each a distinct pass, like different people handing off a document.
 
 1. **Diagnostician** — From the fact ledger, name the specific pain the audience feels today without this product. Write it as a felt problem, not a feature gap.
 2. **Closer** — State the single core promise in one sentence. Not a feature list — the outcome. What does the visitor believe/get after using this that they didn't before.
@@ -33,23 +33,23 @@ Work through these roles in order. Each is a distinct pass, not a single blended
    - **State a claim, not a category.** "The Problem" → "Your agent forgot what it already built." The header does persuasive work, it doesn't organize content.
    - **Pull it from that section's own facts.** The sharpest single line the assigned fact-ledger items support, specific enough that it couldn't apply to any other product in the category.
    - **Vary construction across the page.** Don't let every header share one grammatical shape (all questions, all imperatives, all fragments). Five identical-pattern headers reads templated even with different words.
-   - **Never let the scaffolding role leak through.** Role labels (problem/mechanism/differentiation/proof/CTA) are internal only, for mapping fact-ledger items to sections — they must not survive into the visible header verbatim or as a light rewording.
+   - **Never let the scaffolding role leak through.** Role labels (problem/mechanism/differentiation/proof/CTA) are internal, for mapping fact-ledger items to sections, and don't survive into the visible header verbatim or lightly reworded.
    - **Short beats clever.** 4-8 words, concrete and specific, over a pun or an abstraction.
    - **CTA headers name the action or the payoff**, never "Get Started."
 5. **Verifier** — Check every claim in the draft, including section headers, against the fact ledger. Cut or flag anything not traceable to a fact. No invented metrics, no vague superlatives ("revolutionary," "seamless") unsupported by a concrete mechanism.
 6. **Cross-Examiner** — Read as a skeptical member of the target audience would. Where would they say "sure, but"? Preempt the strongest objection directly in copy rather than ignoring it.
 7. **CTA Writer** — Write 2-3 CTA variants tied to actual next steps (install, sign up, view repo/docs) — specific verbs, no generic "Get Started Now."
-8. **Voice Editor** — Final pass for voice: conversational, direct, story/plain-talk register (Frank Kern-style — write like explaining it to a smart friend, not a press release) unless the calling context specifies a different register. Apply the paragraph shape and Writing standard below. Read the whole thing aloud in your head — if it sounds like it could've been copy-pasted from a docs site, rewrite the offending line. Re-check every header against the Header Writer rules once more here — voice edits to body copy sometimes leave a header's register mismatched.
+8. **Voice Editor** — Final pass for voice: conversational, direct, story/plain-talk register (Frank Kern-style — write like explaining it to a smart friend, not a press release) unless the calling context specifies a different register. Apply the paragraph shape and Writing standard below. If a line sounds copy-pasted from a docs site, rewrite it. Re-check every header against the Header Writer rules, since voice edits to body copy can leave a header's register mismatched.
 
 ### Paragraph shape
 
 2–3 sentences per paragraph, shaped short → long → short by default. A third sentence earns its place only when the point needs a turn the first two can't carry. Two sentences each trying to do two jobs (joined by commas or "and") is the same overlength paragraph with fewer line breaks — split it instead of compressing it.
 
-**Word-count cap, checked on every paragraph before finalizing.** A paragraph should never run past roughly 30 words. If a draft paragraph exceeds that, split it into two paragraphs at the natural break in the idea — don't compress it by cutting words, and don't let a long paragraph stand because the sentence count still looks right.
+**Word-count cap, checked on every paragraph.** A paragraph runs to roughly 30 words at most. Past that, split it at the natural break in the idea rather than cutting words, even when the sentence count looks right.
 
 Reach for a bulleted list, numbered list, or a short bolded callout line only when the content is genuinely that shape (parallel items, a real sequence, one freestanding checkable stat) — never to pad a thin section or avoid writing the paragraph it needs.
 
-**Comma-run check, mandatory before finalizing any paragraph.** Any single sentence that strings together 3+ comma-separated items — a sequence of steps, a set of parallel examples, a list of named things — is a list wearing prose. Pull it into a numbered list (if order matters) or a bulleted list (if it doesn't), never leave it flattened into one sentence. This applies even when the items are short and the sentence still reads grammatically; grammatical is not the bar, structural clarity is. Re-scan every paragraph against this specifically after drafting, since it's easy to write past in the moment.
+**Comma-run check, on every paragraph.** A sentence that strings together 3+ comma-separated items (steps, parallel examples, named things) is a list wearing prose. Make it a numbered list if order matters, a bulleted list if not, even when the items are short and the sentence is grammatical; structural clarity is the bar. Re-scan every paragraph after drafting, since it is easy to write past.
 
 ### Writing standard
 
@@ -82,7 +82,7 @@ Re-read cold, not trusting the draft because you just wrote it. Frequency, not p
 - **Connective tissue** — "moreover," "furthermore," "in conclusion" standing in for a direct logical connection or a plain paragraph break.
 - **Rhetorical scaffolding** — mini-aphorism closers, thesis-first openers, parallel-subject mirrors ("What starts as X becomes Y" against "What begins as A turns into B"), anaphora, either/or binaries, tricolon beyond one-per-page, "turns out" reveal pivots.
 - **Burstiness** — sentence-length variance. Flag a paragraph where every sentence clusters in the same 10–20 word band with no short (under 8) or long (20+) line breaking it.
-- **Structural flattening** — re-run the comma-run check from the Paragraph shape section against every sentence in the final draft, not just while drafting: any sentence still stringing together 3+ comma-separated items is a list that should have become one.
+- **Structural flattening** — re-run the Paragraph shape comma-run check on the final draft.
 
 ## Step 3 — Decontamination check (before output)
 
@@ -94,7 +94,7 @@ Before presenting the draft, scan it against the original source one more time:
 
 ## Output format
 
-Markdown, ready to drop into the landing page draft. Every section header below is a Header Writer output (a claim, per the rules in Step 2.4) standing in for the generic role name — never ship "The Problem," "How It Works," or "Proof" verbatim, those are the roles being illustrated here, not the headers to write:
+Markdown, ready to drop into the landing page draft. Each header below stands for a Header Writer claim (Step 2.4), never the role name ("The Problem," "How It Works," "Proof"):
 
 ```
 # [Headline]
@@ -116,4 +116,4 @@ Markdown, ready to drop into the landing page draft. Every section header below 
 [2-3 CTA variants]
 ```
 
-If the calling context has a specific landing page stack/section structure (e.g. the Chain Method's Stage 3 section list and beat structure), map the copy onto it section-by-section rather than emitting the generic template above — copy content and section structure are separate concerns, but the final output should fit the structure it's landing in. The Header Writer's claim-style header is still required in that case: where the calling context's own format reserves a line for a visible subhead (e.g. a `###` line inside a section block), put the claim there rather than leaving the section identified only by its internal role label.
+If the calling context has its own section structure (e.g. the Chain Method's Stage 3 section list and beat structure), map the copy onto it section by section instead of the generic template. The claim-style header is still required: put it on the line the context's format reserves for a visible subhead (e.g. a `###` line inside a section block).

@@ -10,9 +10,8 @@ draft becomes the first draft of `.hedgehog/chain/00-brief.md`, shown back
 at Confirm & Lock.
 
 1. **Run `hedgehog-planning-intake`'s Phase 0 in full**: state the BMAD
-   attribution it states, then run `bmad-forge-idea`, `bmad-brainstorming`,
-   `bmad-product-brief`, `bmad-prfaq`, `bmad-prd`, `bmad-ux`,
-   `bmad-deep-recon`, archived to `.hedgehog/BMAD/` with the layout and
+   attribution it states, then run every shelf skill in the order that skill
+   gives, archived to `.hedgehog/BMAD/` with the layout and
    `00-manifest.md` header that skill defines. The archive is immutable
    once written. **Before `bmad-ux` runs**, write this core's `bmad-ux.toml`
    (`references/bmad-ux-customize.toml` in this package) to
